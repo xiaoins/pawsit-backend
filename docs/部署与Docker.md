@@ -141,3 +141,44 @@ HTTPS 请在 Nginx / 云负载均衡层配置证书。
 - 不要把 `.env`、`local.properties`、SMTP 授权码提交到仓库
 - 生产环境建议只暴露 Nginx 的 443，8080 仅内网访问
 - 定期备份 `pawsit-mysql` 数据卷
+
+## 9. GitHub Actions + GHCR（推荐）
+
+仓库已包含 `.github/workflows/docker.yml`：推送到 `main` 后自动构建并推送镜像到：
+
+```text
+ghcr.io/xiaoins/pawsit-backend:latest
+ghcr.io/xiaoins/pawsit-backend:sha-xxxxxxx
+```
+
+不需要 Docker Hub 账号，使用 GitHub 内置 `GITHUB_TOKEN` 登录 GHCR。
+
+### 9.1 首次启用
+
+1. 打开 GitHub 仓库 → **Actions** → `build-and-push`，确认构建成功。
+2. 打开个人/组织 **Packages** → `pawsit-backend` → **Package settings** → **Change visibility** → **Public**（公网服务器即可匿名拉取）。
+3. 若保持 Private：创建 GitHub PAT（勾选 `read:packages`），在服务器执行 `docker login ghcr.io -u xiaoins`，Token 只保存在服务器 Docker 配置中，不提交仓库。
+
+### 9.2 服务器切换到 GHCR 镜像
+
+```bash
+cd /opt/pawsit
+# 在 .env 中增加/修改：
+# BACKEND_IMAGE=ghcr.io/xiaoins/pawsit-backend:latest
+
+docker compose pull app
+docker compose up -d app
+docker compose ps
+```
+
+回滚到本地镜像：把 `BACKEND_IMAGE` 改回 `pawsit-backend:local`（或删除该变量）后重新 `up -d app`。
+
+### 9.3 可选：Docker Hub
+
+如坚持用 Docker Hub：
+
+1. 注册 Docker Hub，创建 Access Token；
+2. 在 GitHub 仓库 Secrets 增加 `DOCKERHUB_USERNAME`、`DOCKERHUB_TOKEN`；
+3. 把 workflow 的 `docker/login-action` 改为 Docker Hub，并修改镜像名为 `你的账号/pawsit-backend`；
+4. 服务器网络访问 Docker Hub 可能超时，需镜像加速或改用 GHCR。
+
