@@ -23,7 +23,7 @@
         <mybatis-plus.version>3.5.9</mybatis-plus.version>
         <springdoc.version>2.3.0</springdoc.version>
         <jjwt.version>0.12.6</jjwt.version>
-        <poi.version>5.2.5</poi.version>
+        <poi.version>5.4.0</poi.version>
         <lombok.version>1.18.36</lombok.version>
     </properties>
 
