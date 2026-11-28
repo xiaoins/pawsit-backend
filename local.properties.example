@@ -1,0 +1,8 @@
+# 复制为 local.properties 后填写；local.properties 已被 .gitignore 忽略
+MAIL_MOCK=false
+MAIL_HOST=smtp.qq.com
+MAIL_PORT=465
+MAIL_USERNAME=your-account@qq.com
+MAIL_FROM=your-account@qq.com
+# QQ 邮箱“设置 -> 账号与安全 -> 安全设置 -> 生成授权码”
+MAIL_PASSWORD=
