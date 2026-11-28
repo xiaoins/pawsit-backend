@@ -1,0 +1,10 @@
+target/
+.git/
+.gitignore
+.idea/
+*.iml
+local.properties
+.env
+*.log
+docs/
+README.md

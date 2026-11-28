@@ -125,16 +125,32 @@ bash scripts/smoke-test.sh
 
 最近一次执行结果：**41 项断言全部通过**，导出的 Excel 位于 `D:/test/pawsit-smoke/orders.xlsx`。
 
-## 三、文档导航
+## 三、Docker 部署
+
+项目已提供多阶段构建 `Dockerfile`、`docker-compose.yml` 与 `.env.example`，可一键启动 MySQL + 后端：
+
+```bash
+cd pawsit-backend
+cp .env.example .env          # 修改 DB_PASSWORD / JWT_SECRET / 邮件配置
+docker compose up -d --build
+docker compose logs -f app
+```
+
+启动后访问 `http://服务器IP:8080/swagger-ui.html`，数据库与演示数据首次启动自动初始化。完整说明见 [docs/部署与Docker.md](docs/部署与Docker.md)。
+
+> `.env`、`local.properties` 已被忽略，不会提交密钥；生产环境务必修改默认数据库密码与 JWT 密钥。
+
+## 四、文档导航
 
 | 文档 | 内容 |
 | --- | --- |
 | [docs/开发文档.md](docs/开发文档.md) | 架构分层、鉴权、状态机、计费规则、支付/邮件/OAuth 模拟、导出与定时任务、测试记录、已知限制 |
 | [docs/接口文档.md](docs/接口文档.md) | 接口约定、错误码、54 个接口路径 / 71 个操作、关键接口请求/响应示例、枚举字典、时序图 |
+| [docs/部署与Docker.md](docs/部署与Docker.md) | Dockerfile、compose、环境变量、数据持久化与上线步骤 |
 | [docs/数据库设计.md](docs/数据库设计.md) | ER 关系、10 张表逐字段说明、索引与状态字典 |
 | [docs/openapi.json](docs/openapi.json) | 运行时导出的 OpenAPI 3 文档快照，可导入 Apifox/Postman |
 
-## 四、目录结构
+## 五、目录结构
 
 ```text
 pawsit-backend
@@ -158,7 +174,7 @@ pawsit-backend
         └── db/schema.sql          # 幂等建表脚本，启动自动执行
 ```
 
-## 五、常见问题
+## 六、常见问题
 
 | 问题 | 处理 |
 | --- | --- |
@@ -169,7 +185,7 @@ pawsit-backend
 | 服务人员无法发布场所/服务 | 需先填写服务人员资料并由管理员审核通过（`provider_profile.audit_status=APPROVED`） |
 | 微信/支付宝登录如何变真实 | 答辩演示保持模拟即可；真实微信网页登录需开放平台认证（300 元）与企业主体，支付宝需实名/应用资质，参考 [开发文档 §5](docs/开发文档.md) |
 
-## 六、后续扩展建议
+## 七、后续扩展建议
 
 - 接入 Redis 缓存验证码与登录态，加入接口限流与分布式锁
 - 真实微信/支付宝 OAuth 与支付回调、对账、退款单
