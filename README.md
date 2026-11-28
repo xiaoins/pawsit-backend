@@ -146,6 +146,7 @@ docker compose logs -f app
 | --- | --- |
 | [docs/开发文档.md](docs/开发文档.md) | 架构分层、鉴权、状态机、计费规则、支付/邮件/OAuth 模拟、导出与定时任务、测试记录、已知限制 |
 | [docs/接口文档.md](docs/接口文档.md) | 接口约定、错误码、54 个接口路径 / 71 个操作、关键接口请求/响应示例、枚举字典、时序图 |
+| [docs/上线记录.md](docs/上线记录.md) | 本次服务器资源清单、已部署组件、访问地址、验证结果与待办 |
 | [docs/部署与Docker.md](docs/部署与Docker.md) | Dockerfile、compose、环境变量、数据持久化与上线步骤 |
 | [docs/数据库设计.md](docs/数据库设计.md) | ER 关系、10 张表逐字段说明、索引与状态字典 |
 | [docs/openapi.json](docs/openapi.json) | 运行时导出的 OpenAPI 3 文档快照，可导入 Apifox/Postman |
